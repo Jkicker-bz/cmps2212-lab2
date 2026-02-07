@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Highlighter</title>
+    <style>
+        .highlight {
+            background-color: yellow;
+            padding: 10px;
+            border: 4px solid orange;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="page-title">Text Highlighter</h1>
+
+    <p class="paragraph">“Appear weak when you are strong, and strong when you are weak.”</p>
+    <p class="paragraph">“The supreme art of war is to subdue the enemy without fighting.”</p>
+    <p class="paragraph">“In the midst of chaos, there is also opportunity”</p>
+    <p class="paragraph">- Sun Tzu, The Art of War</p>
+
+    <button id="highlight-btn">Highlight All</button>
+    <button id="clear-btn">Clear Highlights</button>
+    <button id="toggle-btn">Toggle First Paragraph</button>
+
+    <script>
+        const paragraphs = document.querySelectorAll('.paragraph');
+            if(paragraphs.length === 0) {
+                console.error("Paragraph elements not found");
+            } else {
+                console.log("Paragraphs:", paragraphs);
+            }
+        const firstParagraph = document.querySelector('.paragraph');
+            if(!firstParagraph) {
+                console.error("No paragraph found");
+            } else {
+                console.log("First Paragraph:", firstParagraph);
+            }
+        
+        const highlightBtn = document.getElementById("highlight-btn");
+        const clearBtn = document.getElementById("clear-btn");
+        const toggleBtn = document.getElementById("toggle-btn");
+
+        const buttons = [
+            { name: "Highlight", ref: highlightBtn, do: () => {
+                paragraphs.forEach(p => {
+                    p.classList.add('highlight');
+                })
+            }},
+            { name: "Clear", ref: clearBtn, do: () => {
+                paragraphs.forEach(p => {
+                    p.classList.remove('highlight');
+                })
+            }},
+            { name: "Toggle", ref: toggleBtn, do: () => {
+                firstParagraph.classList.toggle('highlight');
+            }}
+        ];
+        
+        buttons.forEach(btn => {
+            if(!btn.ref) {
+                console.error(`Element ${btn.name} not found`);
+            } else {
+                console.log(`Button: ${btn.name}`, btn.ref);
+
+                btn.ref.addEventListener('click', () => {
+                    btn.do();
+                });
+            }
+        });
+
+</script>
+</body>
+</html>

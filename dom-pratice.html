@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Selection Practice</title>
+</head>
+<body>
+    <h1 id="title">DOM Selection Lab</h1>
+    <p class="info">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium distinctio libero eius et exercitationem doloribus voluptatum consectetur sunt iusto quia, sit sapiente omnis quidem, perspiciatis, repudiandae debitis? Fugiat, magnam. Quasi.</p>
+    <p class="info">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Expedita, rem? Tenetur itaque amet nemo aliquam ipsum nam quam eius? Eaque illum molestiae rem vel consectetur quam et velit quis quas!</p>
+    <p class="info">Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tempora sunt sapiente amet voluptatem vitae ipsam facere impedit minima deleniti quae pariatur, ipsum alias quod fuga facilis quo consectetur quasi.</p>
+
+    <div id="container">
+        <button class="action-btn"></button>
+        <button class="action-btn"></button>
+        <button id="special-btn"></button>
+    </div>
+<script defer>
+    // Selecting the title element
+    const title = document.getElementById("title");
+    if (!title) {
+        console.error("Title element not found");
+    } else {
+        console.log("Title:", title);
+    }
+    // First paragraph element with "info" class
+    const firstPar = document.querySelector('.info');
+    if (!firstPar) {
+        console.error("Paragraph element not found");
+    } else {
+        console.log("First paragraph:", firstPar);
+    }
+    // Selecting all buttions with "action-btn" class
+    const buttons = document.querySelectorAll('.action-btn');
+
+    if(buttons.length === 0) {
+        console.error("Button element not found");
+    } else {
+        console.log("Buttons:", buttons);
+    }
+</script>
+</body>
+</html>

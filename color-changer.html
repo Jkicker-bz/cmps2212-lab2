@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Color Changer</title>
+    <style>
+        .box {
+            width: 200px;
+            height: 200px;
+            background-color: lightgray;
+            border: 2px solid black;
+            margin: 10px;
+            padding: 20px;
+            display: inline;
+            box-shadow: 1px 2px 3px;
+
+        }
+
+        #btn-green:hover {
+            background-color:green;
+            color: white;
+            transition: 500ms;
+            padding: 5px;
+        }
+        #btn-red:hover {
+            background-color:red;
+            color: white;
+            transition: 500ms;
+            padding: 5px;
+        }
+        #btn-blue:hover {
+            background-color:blue;
+            color: white;
+            transition: 500ms;
+            padding: 5px;
+        }
+        #reset-btn:hover {
+            background-color: rgba(82, 79, 79, 0.389);
+            text-shadow: 2px 1px 1px #fff;
+            transition: 250ms;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-heading">Color Changing Lab</h1>
+
+    <div class="box" id="box1">Box 1</div>
+    <div class="box" id="box2">Box 2</div>
+    <div class="box" id="box3">Box 3</div>
+
+        <button id="btn-green">Make Green</button>
+        <button id="btn-red">Make Red</button>
+        <button id="btn-blue">Make Blue</button>
+        <button id="reset-btn">Reset All</button>
+<script defer>
+    const boxes = document.querySelectorAll('.box');
+    if (boxes.length === 0) {
+        console.error("No boxes were found");
+    } else {
+        console.log("Boxes:", boxes);
+    }
+    
+    const redBtn = document.getElementById("btn-red");
+    const blueBtn = document.getElementById("btn-blue");
+    const greenBtn = document.getElementById("btn-green");
+    const resetBtn = document.getElementById("reset-btn");
+
+    const buttons  = [
+        { name: "Red", ref: redBtn, color: "red"},
+        { name: "Blue", ref: blueBtn, color: "blue"},
+        { name: "Green", ref: greenBtn, color: "green"},
+        { name: "Reset", ref: resetBtn, color: "lightgray"}
+    ];
+    buttons.forEach(btn => {
+        if (!btn.ref) {
+            console.error(`Element ${btn.name} not found.`);
+        } else {
+            console.log(`Button: ${btn.name}`, btn.ref)
+
+            btn.ref.addEventListener('click', () => {
+                boxes.forEach(box => {
+                    box.style.backgroundColor = btn.color;
+                });
+            });
+        }
+    });
+
+</script>
+</body> 
+</html>
